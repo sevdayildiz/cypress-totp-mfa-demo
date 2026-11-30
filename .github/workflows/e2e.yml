@@ -15,12 +15,15 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - name: Install, start the app and run Cypress
-        uses: cypress-io/github-action@v6
+      - name: Cache the Cypress binary
+        uses: actions/cache@v4
         with:
-          start: npm start
-          wait-on: 'http://127.0.0.1:3000/health'
-          browser: electron
+          path: ~/.cache/Cypress
+          key: cypress-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      - name: Install dependencies
+        run: npm ci
+      - name: Start the app and run Cypress
+        run: npm test
         env:
           # In a real project these come from repository secrets.
           DEMO_TOTP_SECRET: ${{ secrets.DEMO_TOTP_SECRET || 'JBSWY3DPEHPK3PXP' }}

@@ -14,7 +14,7 @@ This repository shows a different approach. Cypress generates the time-based one
 | `cypress/support/e2e.js` | `cy.submitPassword()` and `cy.loginWithMfa()` custom commands |
 | `cypress/e2e/mfa-login.cy.js` | The test cases |
 | `cypress.config.js` | Config, plus a `generateOtp` task that creates the code in Node with [`otplib`](https://github.com/yeojz/otplib) |
-| `.github/workflows/e2e.yml` | CI: installs, starts the app, runs Cypress and uploads screenshots if a test fails |
+| `.github/workflows/e2e.yml` | CI: installs, starts the app, runs Cypress (via `start-server-and-test`) and uploads screenshots if a test fails |
 
 ## How it works
 
