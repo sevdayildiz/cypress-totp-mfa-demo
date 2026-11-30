@@ -1,0 +1,14 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Two-step verification</title></head>
+<body>
+  <h1>Two-step verification</h1>
+  <p>Enter the 6-digit code from your authenticator app.</p>
+  <p id="error" data-cy="mfa-error" hidden>That code is not valid. Try again.</p>
+  <form method="post" action="/mfa">
+    <label>Code <input name="code" inputmode="numeric" autocomplete="one-time-code" data-cy="otp" required></label>
+    <button type="submit" data-cy="verify">Verify</button>
+  </form>
+  <script>
+    if (new URLSearchParams(location.search).get('error')) document.getElementById('error').hidden = false;
+  </script>
+</body></html>

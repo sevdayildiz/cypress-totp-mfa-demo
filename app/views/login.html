@@ -1,0 +1,14 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Sign in</title></head>
+<body>
+  <h1>Sign in</h1>
+  <p id="error" data-cy="login-error" hidden>Incorrect email or password.</p>
+  <form method="post" action="/login">
+    <label>Email <input name="email" type="email" data-cy="email" required></label>
+    <label>Password <input name="password" type="password" data-cy="password" required></label>
+    <button type="submit" data-cy="sign-in">Sign in</button>
+  </form>
+  <script>
+    if (new URLSearchParams(location.search).get('error')) document.getElementById('error').hidden = false;
+  </script>
+</body></html>

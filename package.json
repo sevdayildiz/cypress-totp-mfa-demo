@@ -1,0 +1,22 @@
+{
+  "name": "cypress-totp-mfa-demo",
+  "version": "1.0.0",
+  "description": "End-to-end tests for a login protected by TOTP multi-factor authentication, using Cypress and GitHub Actions",
+  "private": true,
+  "scripts": {
+    "start": "node app/server.js",
+    "cy:open": "cypress open",
+    "cy:run": "cypress run --browser electron",
+    "test": "start-server-and-test start http://localhost:3000/health cy:run"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "express-session": "^1.18.1",
+    "otplib": "^12.0.1"
+  },
+  "devDependencies": {
+    "cypress": "16.2.0",
+    "start-server-and-test": "^2.0.11"
+  },
+  "license": "MIT"
+}
